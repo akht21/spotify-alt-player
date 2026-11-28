@@ -27,6 +27,15 @@ export function fetchPlaybackPlay(uri: string, offset: number = 0) {
   });
 }
 
+export function fetchPlaybackPlayTracks(uris: string[]) {
+  return spotifyFetch("/me/player/play", {
+    method: "PUT",
+    body: JSON.stringify({
+      uris: uris,
+    }),
+  });
+}
+
 export function fetchPlaybackPrevious() {
   return spotifyFetch("/me/player/previous", { method: "POST" });
 }

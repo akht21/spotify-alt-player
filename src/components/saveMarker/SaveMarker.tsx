@@ -18,7 +18,7 @@ const SaveMarker = ({ uri }: Props) => {
   const { isPending, error, data } = useQuery({
     queryKey: ["track-save", uri],
     queryFn: () => {
-      return fetchLibraryContains(uri);
+      return fetchLibraryContains([uri]);
     },
   });
 

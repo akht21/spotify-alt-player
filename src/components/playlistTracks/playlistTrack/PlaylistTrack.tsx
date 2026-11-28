@@ -60,7 +60,7 @@ const PlaylistTrack = ({
               {artists.map((artist, index) => (
                 <span className={styles.artist} key={artist.id}>
                   {artist.name}
-                  {index < artists.length - 1 && ","}
+                  {index < artists.length - 1 && ", "}
                 </span>
               ))}
             </span>

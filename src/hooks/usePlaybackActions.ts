@@ -3,6 +3,7 @@ import {
   fetchPlaybackNext,
   fetchPlaybackPause,
   fetchPlaybackPlay,
+  fetchPlaybackPlayTracks,
   fetchPlaybackPrevious,
   fetchPlaybackRepeat,
   fetchPlaybackResume,
@@ -31,6 +32,11 @@ const usePlaybackActions = () => {
   const playMutation = useMutation({
     mutationFn: ({ uri, offset = 0 }: { uri: string; offset?: number }) =>
       fetchPlaybackPlay(uri, offset),
+    onSuccess: invalidate,
+  });
+
+  const playTracksMutation = useMutation({
+    mutationFn: ({ uris }: { uris: string[] }) => fetchPlaybackPlayTracks(uris),
     onSuccess: invalidate,
   });
 
@@ -73,6 +79,7 @@ const usePlaybackActions = () => {
     pause: pauseMutation.mutate,
     resume: resumeMutation.mutate,
     play: playMutation.mutate,
+    playTracks: playTracksMutation.mutate,
     prev: prevMutation.mutate,
     next: nextMutation.mutate,
     resetProgress: resetProgressMutation.mutate,

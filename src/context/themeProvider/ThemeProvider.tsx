@@ -26,7 +26,6 @@ function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     localStorage.setItem("theme-color", primaryColor);
-    // Записываем глобальную CSS переменную, доступную везде
     document.documentElement.style.setProperty("--primary-color", primaryColor);
   }, [primaryColor]);
 

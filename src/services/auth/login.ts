@@ -25,6 +25,7 @@ const SPOTIFY_SCOPES = [
   "user-library-modify",
   "user-follow-read",
   "user-follow-modify",
+  "user-top-read",
   "playlist-read-private",
   "playlist-modify-public",
 ].join(" ");
